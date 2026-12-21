@@ -32,6 +32,7 @@ class MXLEMMINGObserverSensor : public Sensor
     float flux_alpha   = 0; // Flux Alpha 
     float flux_beta    = 0; // Flux Beta
     float flux_linkage = 0; // Flux linkage, calculated based on KV and pole number
+    float flux_kv = 0; // KV_rating used for flux_linkage
     float i_alpha_prev = 0; // Previous Alpha current
     float i_beta_prev  = 0; // Previous Beta current
     float electrical_angle = 0; // Electrical angle
