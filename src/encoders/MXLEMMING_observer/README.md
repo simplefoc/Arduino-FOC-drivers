@@ -21,7 +21,7 @@ The KV rating and pole pairs parameters are used to derive the motor flux linkag
 BLDCMotor motor = BLDCMotor(15, 0.1664, 17.0, 0.00036858); // Hoverboard Motor
 MXLEMMINGObserverSensor sensor = MXLEMMINGObserverSensor(motor);
 ```
-flux_linkage parameter can be adjusted from the code.
+flux_linkage is computed again whenever KV_rating changes (e.g. KV set in setup() or measured later): adjust KV_rating, not flux_linkage.
 
 ### Current Sense
 The current sense is required as this flux observer only relies on phase currents.
