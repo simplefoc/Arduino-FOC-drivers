@@ -20,6 +20,8 @@ STM32PWMInput::~STM32PWMInput(){};
 
 
 int STM32PWMInput::initialize(){
+    if (_pwm_freq == 0)
+        return -11;
     pinmap_pinout(_pin, PinMap_TIM);
     uint32_t channel = STM_PIN_CHANNEL(pinmap_function(_pin, PinMap_TIM));
     timer.Instance = (TIM_TypeDef *)pinmap_peripheral(_pin, PinMap_TIM);
