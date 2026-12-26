@@ -26,6 +26,7 @@ void STM32MagneticSensorPWM::init(){
 
 float STM32MagneticSensorPWM::getSensorAngle(){
     uint32_t ticks = getDutyCycleTicks();
+    ticks = _constrain(ticks, min_ticks, max_ticks);
     return (ticks - min_ticks) * _2PI / (max_ticks - min_ticks);
 };
 
