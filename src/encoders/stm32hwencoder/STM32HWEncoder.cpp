@@ -2,6 +2,7 @@
 
 #if defined(_STM32_DEF_)
 
+#include "common/time_utils.h"
 #include "drivers/hardware_specific/stm32/stm32_mcu.h"
 #include "drivers/hardware_specific/stm32/stm32_timerutils.h"
 
@@ -36,7 +37,20 @@ void STM32HWEncoder::setCurrentAngle(float set_angle) {
         full_rotations -= 1;
     else if (check_rounding_error < set_angle - _PI)
         full_rotations += 1;
-    encoder_handle.Instance->CNT = (int32_t)(angle_prev * cpr / _2PI);
+    uint32_t count = static_cast<uint32_t>(angle_prev * cpr / _2PI);
+    // A tiny negative angle can round to exactly one revolution.
+    if (count == cpr) {
+        count = 0;
+        ++full_rotations;
+    }
+    encoder_handle.Instance->CNT = count;
+
+    // Rebase the velocity sample on the quantized count, not the requested angle.
+    angle_prev = _2PI * count / static_cast<float>(cpr);
+    vel_angle_prev = angle_prev;
+    vel_full_rotations = full_rotations;
+    angle_prev_ts = vel_angle_prev_ts = _micros();
+    velocity = 0.0f;
 }
 /*
   Modify encoder count directly
